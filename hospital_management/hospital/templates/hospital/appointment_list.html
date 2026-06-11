@@ -1,0 +1,54 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2 class="page-title">
+        Appointments
+    </h2>
+
+    <a href="{% url 'add_appointment' %}"
+       class="btn btn-success">
+       Book Appointment
+    </a>
+
+</div>
+
+<table class="table table-striped">
+
+<tr>
+    <th>Doctor</th>
+    <th>Patient</th>
+    <th>Date & Time</th>
+    <th>Actions</th>
+</tr>
+
+{% for a in appointments %}
+
+<tr>
+    <td>{{ appointments.doctor }}</td>
+    <td>{{ a.patient }}</td>
+    <td>{{ a.appointment_datetime }}</td>
+
+    <td>
+
+        <a href="{% url 'update_appointment' a.pk %}"
+           class="btn btn-warning btn-sm">
+           Reschedule
+        </a>
+
+        <a href="{% url 'delete_appointment' a.pk %}"
+           class="btn btn-danger btn-sm">
+           Cancel
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

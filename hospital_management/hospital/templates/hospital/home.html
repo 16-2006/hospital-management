@@ -1,0 +1,57 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+
+<h2 class="page-title mb-4">
+    Hospital Management Dashboard
+</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card-dashboard doctor-card">
+            <h3>{{ total_doctors }}</h3>
+            <p>Total Doctors</p>
+
+            <a href="/doctors/" class="btn btn-light">
+                Manage
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-dashboard patient-card">
+            <h3>{{ total_patients }}</h3>
+            <p>Total Patients</p>
+
+            <a href="/patients/" class="btn btn-light">
+                Manage
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-dashboard appointment-card">
+            <h3>{{ total_appointments }}</h3>
+            <p>Appointments</p>
+
+            <a href="/appointments/" class="btn btn-light">
+                Manage
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card-dashboard report-card">
+            <h3>Reports</h3>
+            <p>Hospital Analytics</p>
+
+            <a href="/reports/" class="btn btn-light">
+                View
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

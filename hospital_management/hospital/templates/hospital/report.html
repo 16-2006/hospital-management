@@ -1,0 +1,54 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+
+<h2 class="page-title mb-4">
+    Hospital Reports
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+    <div class="card p-3 shadow">
+        <h4>Total Doctors</h4>
+        <h2>{{ total_doctors }}</h2>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="card p-3 shadow">
+        <h4>Total Patients</h4>
+        <h2>{{ total_patients }}</h2>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="card p-3 shadow">
+        <h4>Total Appointments</h4>
+        <h2>{{ total_appointments }}</h2>
+    </div>
+</div>
+
+</div>
+
+<h3 class="mt-5">Today's Appointments</h3>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Doctor</th>
+    <th>Patient</th>
+    <th>Date & Time</th>
+</tr>
+
+{% for a in todays_appointments %}
+<tr>
+    <td>{{ a.doctor }}</td>
+    <td>{{ a.patient }}</td>
+    <td>{{ a.appointment_datetime }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
